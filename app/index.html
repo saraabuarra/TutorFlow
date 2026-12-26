@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TutorFlow</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>TutorFlow</h1>
+    <label>Signed in as <select id="actor"></select></label>
+    <label>Today <input type="date" id="today"></label>
+    <button id="reset" class="light">Reset demo data</button>
+  </header>
+  <p class="note">Demo prototype with fictional data. The user list replaces a real sign-in.</p>
+  <p id="message" role="status"></p>
+
+  <main>
+    <section id="tutor">
+      <div class="card">
+        <h2 id="formTitle">New assignment</h2>
+        <form id="form" novalidate>
+          <label>Title <input id="title" type="text" autocomplete="off"></label>
+          <label>For <select id="target"></select></label>
+          <label>Due date <input id="due" type="date"></label>
+          <button id="save">Create assignment</button>
+          <button type="button" id="cancel" class="light" hidden>Cancel</button>
+        </form>
+      </div>
+      <div class="card">
+        <h2>My assignments</h2>
+        <div id="assignments"></div>
+      </div>
+      <div class="card">
+        <h2>Student progress</h2>
+        <label>Student <select id="student"></select></label>
+        <div id="progress"></div>
+      </div>
+    </section>
+
+    <section id="learner">
+      <div class="card">
+        <h2>My work</h2>
+        <div id="work"></div>
+      </div>
+    </section>
+
+    <div class="card">
+      <h2>Rule checks</h2>
+      <p>Each button tries an action that the rules must block.</p>
+      <div id="checks"></div>
+    </div>
+  </main>
+
+  <script src="rules.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
